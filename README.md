@@ -5,6 +5,7 @@
 [![MCP 2025-03-26](https://img.shields.io/badge/MCP-2025--03--26-0ea5e9)](https://r7ai.xyz/geo/api/mcp)
 [![GHCR Multi-Arch](https://img.shields.io/badge/GHCR-amd64%20%7C%20arm64-334155)](https://github.com/R7lab/geo-radar/pkgs/container/geo-radar)
 
+[![Glama MCP Server](https://glama.ai/mcp/servers/R7lab/geo-radar/badges/score.svg)](https://glama.ai/mcp/servers/R7lab/geo-radar)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-r7lab-geo-radar-5bb5dd97/badge.svg)](https://www.tensorblock.co/mcp/servers/github-r7lab-geo-radar-5bb5dd97)
 
 **AI Search Readiness (GEO/AEO), `/llms.txt` compliance, 10-bot AI crawler matrix, Schema.org JSON-LD & Post-Quantum TLS 1.3 (`ML-KEM`) auditor — pure Python (`httpx` + `beautifulsoup4`), zero browser, CLI, GitHub Action & MCP Server.**
@@ -99,6 +100,12 @@ Claude Desktop / Cursor MCP config:
   }
 }
 ```
+
+### Try Online on Glama
+
+View the GEO-Radar MCP server listing on [Glama (`R7lab/geo-radar`)](https://glama.ai/mcp/servers/R7lab/geo-radar) to:
+- Browse all 3 MCP tools, schemas, and the live quality score badge.
+- Test the server online before installing using [Glama MCP Inspector](https://glama.ai/mcp/inspector).
 
 ### MCP Tools
 
