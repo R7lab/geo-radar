@@ -1,0 +1,103 @@
+name: "GEO-Radar AI Search Readiness & /llms.txt Gate"
+description: "Audit AI Search Readiness (GEO/AEO), /llms.txt compliance, 10-bot AI crawler rules, Schema.org JSON-LD & Post-Quantum TLS 1.3 in CI."
+author: "R7Lab"
+branding:
+  icon: "search"
+  color: "green"
+
+inputs:
+  hosts:
+    description: "Whitespace-, comma-, or newline-separated hostnames or URLs to audit."
+    required: true
+  min-score:
+    description: "Minimum composite AI Readiness score (0-100; 0 disables)."
+    required: false
+    default: "70"
+  require-llms-txt:
+    description: "Fail if any target host lacks a valid plain/Markdown /llms.txt (rejects HTML soft-404s)."
+    required: false
+    default: "false"
+  require-ai-bots-allowed:
+    description: "Fail if any target host blocks any of the 10 tracked AI crawlers in /robots.txt."
+    required: false
+    default: "false"
+  max-blocked-bots:
+    description: "Optional maximum blocked AI crawlers allowed (0-10; overrides require-ai-bots-allowed when set)."
+    required: false
+    default: ""
+  require-pqc-tls:
+    description: "Fail if any target host does not negotiate Post-Quantum TLS 1.3 ML-KEM (RFC 10024)."
+    required: false
+    default: "false"
+  min-cert-days:
+    description: "Minimum leaf TLS certificate days remaining (0 disables)."
+    required: false
+    default: "0"
+  fail-on-js-shell:
+    description: "Fail if any target host triggers a JavaScript-shell warning (<80 visible words, >=5 scripts)."
+    required: false
+    default: "false"
+  timeout:
+    description: "Per-request HTTP/TLS timeout in seconds (default 15)."
+    required: false
+    default: "15"
+
+outputs:
+  passed:
+    description: "Whether the GEO-Radar CI gate passed ('true' or 'false')."
+    value: ${{ steps.gate.outputs.passed }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install GEO-Radar runtime dependencies
+      shell: bash
+      run: |
+        VENV_DIR="${RUNNER_TEMP}/geo-radar-venv"
+        python3 -m venv "${VENV_DIR}"
+        "${VENV_DIR}/bin/pip" install --quiet --disable-pip-version-check -r "${{ github.action_path }}/requirements.txt"
+        echo "GEO_RADAR_PYTHON=${VENV_DIR}/bin/python3" >> "$GITHUB_ENV"
+
+    - name: Run GEO-Radar CI Gate
+      id: gate
+      shell: bash
+      env:
+        INPUT_HOSTS: ${{ inputs.hosts }}
+        INPUT_MIN_SCORE: ${{ inputs.min-score }}
+        INPUT_REQUIRE_LLMS_TXT: ${{ inputs.require-llms-txt }}
+        INPUT_REQUIRE_AI_BOTS_ALLOWED: ${{ inputs.require-ai-bots-allowed }}
+        INPUT_MAX_BLOCKED_BOTS: ${{ inputs.max-blocked-bots }}
+        INPUT_REQUIRE_PQC_TLS: ${{ inputs.require-pqc-tls }}
+        INPUT_MIN_CERT_DAYS: ${{ inputs.min-cert-days }}
+        INPUT_FAIL_ON_JS_SHELL: ${{ inputs.fail-on-js-shell }}
+        INPUT_TIMEOUT: ${{ inputs.timeout }}
+      run: |
+        ARGS=(
+          --hosts "${INPUT_HOSTS}"
+          --min-score "${INPUT_MIN_SCORE}"
+          --min-cert-days "${INPUT_MIN_CERT_DAYS}"
+          --timeout "${INPUT_TIMEOUT}"
+          --github-summary
+        )
+        if [ "${INPUT_REQUIRE_LLMS_TXT}" = "true" ]; then
+          ARGS+=(--require-llms-txt)
+        fi
+        if [ "${INPUT_REQUIRE_AI_BOTS_ALLOWED}" = "true" ]; then
+          ARGS+=(--require-ai-bots-allowed)
+        fi
+        if [ -n "${INPUT_MAX_BLOCKED_BOTS}" ]; then
+          ARGS+=(--max-blocked-bots "${INPUT_MAX_BLOCKED_BOTS}")
+        fi
+        if [ "${INPUT_REQUIRE_PQC_TLS}" = "true" ]; then
+          ARGS+=(--require-pqc-tls)
+        fi
+        if [ "${INPUT_FAIL_ON_JS_SHELL}" = "true" ]; then
+          ARGS+=(--fail-on-js-shell)
+        fi
+
+        if "${GEO_RADAR_PYTHON}" "${{ github.action_path }}/geo_radar.py" "${ARGS[@]}"; then
+          echo "passed=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "passed=false" >> "$GITHUB_OUTPUT"
+          exit 1
+        fi
