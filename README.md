@@ -10,18 +10,18 @@
 
 **AI Search Readiness (GEO/AEO), `/llms.txt` compliance, 10-bot AI crawler matrix, Schema.org JSON-LD & Post-Quantum TLS 1.3 (`ML-KEM`) auditor — pure Python (`httpx` + `beautifulsoup4`), zero browser, CLI, GitHub Action & MCP Server.**
 
-- **Live Web Dashboard & Badges**: [https://r7ai.xyz/geo](https://r7ai.xyz/geo)
+- **Live Web Dashboard & 100-Brand Census**: [https://r7ai.xyz/geo](https://r7ai.xyz/geo) *(expanded **100-brand live GEO census** & SVG status badges)*
 - **Remote Streamable-HTTP MCP**: `https://r7ai.xyz/geo/api/mcp` *(Official MCP Registry: `io.github.R7lab/geo-radar`)*
 - **Docker Stdio MCP**: `docker run -i --rm ghcr.io/r7lab/geo-radar:latest`
 - **GitHub Action CI Gate**: `R7lab/geo-radar@v1`
-- **Pay-Per-Call x402 REST (`$0.01` USDC)**: `https://r7ai.xyz/mcp/v1/geo-audit`
-- **Bulk 256MB Apify Actor (PPE)**: [apify.com/r7lab/geo-aeo-llms-auditor](https://apify.com/r7lab/geo-aeo-llms-auditor)
+- **Pay-Per-Call x402 v2 REST (`$0.01` Base/Polygon USDC)**: `POST https://r7ai.xyz/mcp/v1/geo-audit` ([x402scan listing](https://www.x402scan.com/server/b9a9f5ab-7e7d-495c-84e3-fb55700a2902))
+- **LIVE Apify Store Actor (PPE, `$1.50/1K` domains)**: [apify.com/r7lab/geo-aeo-llms-auditor](https://apify.com/r7lab/geo-aeo-llms-auditor) · 1-Click Tasks: [`llms-txt-ai-crawler-validator`](https://apify.com/r7lab/geo-aeo-llms-auditor/llms-txt-ai-crawler-validator) · [`chatgpt-perplexity-geo-auditor`](https://apify.com/r7lab/geo-aeo-llms-auditor/chatgpt-perplexity-geo-auditor) · [`schema-jsonld-seo-bulk-checker`](https://apify.com/r7lab/geo-aeo-llms-auditor/schema-jsonld-seo-bulk-checker)
 
 ---
 
 ## Empirical 50-Company AI Search Readiness Census (`2026-12-25`)
 
-We audited 50 major AI, cloud, developer-infra, and consumer tech homepages in **9.19 seconds** using pure-Python async HTTP + RFC 8446 §4.2.8 empty-`key_share` TLS 1.3 probing ([`data/geo_top50_census_latest.json`](data/geo_top50_census_latest.json)):
+We audited 50 major AI, cloud, developer-infra, and consumer tech homepages in **9.19 seconds** using pure-Python async HTTP + RFC 8446 §4.2.8 empty-`key_share` TLS 1.3 probing ([`data/geo_top50_census_latest.json`](data/geo_top50_census_latest.json)). For the expanded **100-brand live GEO census** and real-time domain scoring, see [https://r7ai.xyz/geo](https://r7ai.xyz/geo):
 
 | Metric | Empirical Result | Notable Findings |
 |---|---:|---|
@@ -157,8 +157,10 @@ python3 geo_radar.py --stdio
 
 ## Bulk & Pay-Per-Call APIs
 
-- **x402 Micropayment REST (`$0.01` Base/Polygon USDC, zero signup)**: `POST https://r7ai.xyz/mcp/v1/geo-audit`
-- **Bulk 1,000+ Domain Apify Actor (256MB pure Python PPE)**: [https://apify.com/r7lab/geo-aeo-llms-auditor](https://apify.com/r7lab/geo-aeo-llms-auditor)
+- **LIVE Apify Store Actor (256MB pure-Python PPE, `$1.50/1K` domains)**: [https://apify.com/r7lab/geo-aeo-llms-auditor](https://apify.com/r7lab/geo-aeo-llms-auditor)
+  - **1-Click Public Apify Tasks**: [`llms-txt-ai-crawler-validator`](https://apify.com/r7lab/geo-aeo-llms-auditor/llms-txt-ai-crawler-validator) · [`chatgpt-perplexity-geo-auditor`](https://apify.com/r7lab/geo-aeo-llms-auditor/chatgpt-perplexity-geo-auditor) · [`schema-jsonld-seo-bulk-checker`](https://apify.com/r7lab/geo-aeo-llms-auditor/schema-jsonld-seo-bulk-checker)
+- **x402 v2 Micropayment REST (`$0.01` Base/Polygon USDC, zero signup)**: `POST https://r7ai.xyz/mcp/v1/geo-audit` ([x402scan listing](https://www.x402scan.com/server/b9a9f5ab-7e7d-495c-84e3-fb55700a2902))
+- **Live 100-Brand GEO Census & Status Badges**: [https://r7ai.xyz/geo](https://r7ai.xyz/geo)
 
 ## Scoring Rubric (0–100)
 
